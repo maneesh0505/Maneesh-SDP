@@ -1,0 +1,25 @@
+# SPA Routing Configuration for Cloudflare Pages
+# This ensures all non-file requests are routed to index.html for React Router
+
+/*
+  /index.html
+  200
+
+# Ensure actual assets are still served correctly
+/assets/* 
+  200
+
+# Cache static assets
+/assets/index-*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/index-*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Don't cache HTML
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# API requests should not be cached (handled by backend)
+/api/*
+  200
